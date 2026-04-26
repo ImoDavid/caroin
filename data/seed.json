@@ -1,0 +1,126 @@
+{
+  "users": [
+    {
+      "_id": "u1",
+      "first_name": "Alice",
+      "last_name": "Johnson",
+      "email": "alice@example.com",
+      "phone": "+1-555-0101",
+      "user_name": "alice_j",
+      "country": "United States",
+      "address": "123 Main St, New York",
+      "bonus": 50,
+      "is_verified": 2,
+      "is_active": true,
+      "createdAt": "2024-01-15T10:00:00.000Z",
+      "updatedAt": "2024-03-20T14:30:00.000Z"
+    },
+    {
+      "_id": "u2",
+      "first_name": "Bob",
+      "last_name": "Smith",
+      "email": "bob@example.com",
+      "phone": "+1-555-0202",
+      "user_name": "bob_s",
+      "country": "Canada",
+      "address": "456 Elm Ave, Toronto",
+      "bonus": 0,
+      "is_verified": 0,
+      "is_active": false,
+      "createdAt": "2024-02-01T09:00:00.000Z",
+      "updatedAt": "2024-02-01T09:00:00.000Z"
+    },
+    {
+      "_id": "u3",
+      "first_name": "Carol",
+      "last_name": "White",
+      "email": "carol@example.com",
+      "phone": "+44-20-0303",
+      "user_name": "carol_w",
+      "country": "United Kingdom",
+      "address": "789 Baker St, London",
+      "bonus": 25,
+      "is_verified": 1,
+      "is_active": true,
+      "createdAt": "2024-02-10T11:00:00.000Z",
+      "updatedAt": "2024-03-25T08:15:00.000Z"
+    },
+    {
+      "_id": "u4",
+      "first_name": "David",
+      "last_name": "Brown",
+      "email": "david@example.com",
+      "phone": "+61-2-0404",
+      "user_name": "david_b",
+      "country": "Australia",
+      "address": "12 Harbor Rd, Sydney",
+      "bonus": 0,
+      "is_verified": -1,
+      "is_active": true,
+      "createdAt": "2024-03-01T07:00:00.000Z",
+      "updatedAt": "2024-03-15T16:00:00.000Z"
+    },
+    {
+      "_id": "u5",
+      "first_name": "Emma",
+      "last_name": "Davis",
+      "email": "emma@example.com",
+      "phone": "+49-30-0505",
+      "user_name": "emma_d",
+      "country": "Germany",
+      "address": "55 Unter den Linden, Berlin",
+      "bonus": 100,
+      "is_verified": 2,
+      "is_active": true,
+      "createdAt": "2024-01-20T13:00:00.000Z",
+      "updatedAt": "2024-04-01T10:00:00.000Z"
+    }
+  ],
+  "wallets": [
+    { "_id": "w1", "user": "u1", "balance": 5000,  "total_profit": 1200, "total_deposits": 8000,  "total_withdrawals": 3000, "createdAt": "2024-01-15T10:00:00.000Z", "updatedAt": "2024-03-20T14:30:00.000Z" },
+    { "_id": "w2", "user": "u2", "balance": 1200,  "total_profit": 0,    "total_deposits": 1200,  "total_withdrawals": 0,    "createdAt": "2024-02-01T09:00:00.000Z", "updatedAt": "2024-02-01T09:00:00.000Z" },
+    { "_id": "w3", "user": "u3", "balance": 8750,  "total_profit": 750,  "total_deposits": 10000, "total_withdrawals": 1250, "createdAt": "2024-02-10T11:00:00.000Z", "updatedAt": "2024-03-25T08:15:00.000Z" },
+    { "_id": "w4", "user": "u4", "balance": 500,   "total_profit": 0,    "total_deposits": 500,   "total_withdrawals": 0,    "createdAt": "2024-03-01T07:00:00.000Z", "updatedAt": "2024-03-15T16:00:00.000Z" },
+    { "_id": "w5", "user": "u5", "balance": 22000, "total_profit": 5000, "total_deposits": 30000, "total_withdrawals": 8000, "createdAt": "2024-01-20T13:00:00.000Z", "updatedAt": "2024-04-01T10:00:00.000Z" }
+  ],
+  "transactions": [
+    { "_id": "tx1", "wallet": "w1", "trx_id": "ref_tx1", "trx_ref": "DEP-001", "amount": 3000, "trx_type": "credit", "status": "success",  "createdAt": "2024-01-16T10:00:00.000Z", "updatedAt": "2024-01-16T10:30:00.000Z" },
+    { "_id": "tx2", "wallet": "w1", "trx_id": "ref_tx2", "trx_ref": "WIT-001", "amount": 1000, "trx_type": "debit",  "status": "pending",  "createdAt": "2024-03-18T14:00:00.000Z", "updatedAt": "2024-03-18T14:05:00.000Z" },
+    { "_id": "tx3", "wallet": "w3", "trx_id": "ref_tx3", "trx_ref": "DEP-002", "amount": 5000, "trx_type": "credit", "status": "success",  "createdAt": "2024-02-12T09:00:00.000Z", "updatedAt": "2024-02-12T09:15:00.000Z" },
+    { "_id": "tx4", "wallet": "w3", "trx_id": "ref_tx4", "trx_ref": "WIT-002", "amount": 1250, "trx_type": "debit",  "status": "pending",  "createdAt": "2024-03-26T11:00:00.000Z", "updatedAt": "2024-03-26T11:05:00.000Z" },
+    { "_id": "tx5", "wallet": "w5", "trx_id": "ref_tx5", "trx_ref": "DEP-003", "amount": 10000,"trx_type": "credit", "status": "success",  "createdAt": "2024-01-22T08:00:00.000Z", "updatedAt": "2024-01-22T08:20:00.000Z" },
+    { "_id": "tx6", "wallet": "w5", "trx_id": "ref_tx6", "trx_ref": "WIT-003", "amount": 4000, "trx_type": "debit",  "status": "success",  "createdAt": "2024-02-28T15:00:00.000Z", "updatedAt": "2024-02-28T15:30:00.000Z" },
+    { "_id": "tx7", "wallet": "w2", "trx_id": "ref_tx7", "trx_ref": "DEP-004", "amount": 1200, "trx_type": "credit", "status": "success",  "createdAt": "2024-02-02T10:00:00.000Z", "updatedAt": "2024-02-02T10:10:00.000Z" },
+    { "_id": "tx8", "wallet": "w4", "trx_id": "ref_tx8", "trx_ref": "DEP-005", "amount": 500,  "trx_type": "credit", "status": "failed",   "createdAt": "2024-03-02T07:00:00.000Z", "updatedAt": "2024-03-02T07:05:00.000Z" }
+  ],
+  "plans": [
+    { "_id": "pl1", "wallet": "w1", "user": "u1", "name": "Gold Plan",   "amount": 2000, "duration": 30, "status": "active",    "createdAt": "2024-02-01T10:00:00.000Z", "updatedAt": "2024-02-01T10:00:00.000Z" },
+    { "_id": "pl2", "wallet": "w3", "user": "u3", "name": "Silver Plan", "amount": 1000, "duration": 14, "status": "pending",   "createdAt": "2024-03-10T09:00:00.000Z", "updatedAt": "2024-03-10T09:00:00.000Z" },
+    { "_id": "pl3", "wallet": "w5", "user": "u5", "name": "Platinum",    "amount": 5000, "duration": 60, "status": "completed", "createdAt": "2024-01-25T08:00:00.000Z", "updatedAt": "2024-03-25T08:00:00.000Z" }
+  ],
+  "verifications": [
+    { "_id": "v1", "user": "u1", "status": "verified",          "is_verified": 2,  "createdAt": "2024-01-15T10:00:00.000Z", "updatedAt": "2024-02-01T12:00:00.000Z" },
+    { "_id": "v2", "user": "u2", "status": "not verified",      "is_verified": 0,  "createdAt": "2024-02-01T09:00:00.000Z", "updatedAt": "2024-02-01T09:00:00.000Z" },
+    { "_id": "v3", "user": "u3", "status": "awaiting approval", "is_verified": 1,  "createdAt": "2024-02-10T11:00:00.000Z", "updatedAt": "2024-03-25T08:15:00.000Z" },
+    { "_id": "v4", "user": "u4", "status": "rejected",          "is_verified": -1, "createdAt": "2024-03-01T07:00:00.000Z", "updatedAt": "2024-03-15T16:00:00.000Z" },
+    { "_id": "v5", "user": "u5", "status": "verified",          "is_verified": 2,  "createdAt": "2024-01-20T13:00:00.000Z", "updatedAt": "2024-02-10T11:00:00.000Z" }
+  ],
+  "bankInfos": [
+    { "_id": "b1", "user": "u1", "bank_name": "Chase Bank",    "account_name": "Alice Johnson", "account_number": "1234567890", "bitcoin_address": "1A2b3C4d5E6f7G8h9I0j", "euth_address": "0xABC123",    "swift_code": "CHASUS33" },
+    { "_id": "b3", "user": "u3", "bank_name": "Barclays",      "account_name": "Carol White",   "account_number": "9876543210", "bitcoin_address": "1BC2de3FG4hi5JK6lm7N", "euth_address": "0xDEF456",    "swift_code": "BARCGB22" },
+    { "_id": "b5", "user": "u5", "bank_name": "Deutsche Bank", "account_name": "Emma Davis",    "account_number": "1122334455", "bitcoin_address": "1MN2op3QR4st5UV6wx7YZ", "euth_address": "0xGHI789",   "swift_code": "DEUTDEDB" }
+  ],
+  "transfers": [
+    { "_id": "tr1", "wallet": "w5", "sender_id": "u5", "sender_email": "emma@example.com", "receiver_id": "u1", "receiver_email": "alice@example.com", "amount_in_view": 500, "status": "success", "createdAt": "2024-03-05T10:00:00.000Z", "updatedAt": "2024-03-05T10:30:00.000Z" }
+  ],
+  "admins": [],
+  "winners": [
+    { "_id": "win1", "first_name": "James",  "last_name": "Carter",  "amount": 15000, "image": "https://placehold.co/150x150?text=JC", "image_public_id": "win_jc", "createdAt": "2024-03-01T10:00:00.000Z" },
+    { "_id": "win2", "first_name": "Sophie", "last_name": "Martin",  "amount": 8500,  "image": "https://placehold.co/150x150?text=SM", "image_public_id": "win_sm", "createdAt": "2024-03-15T10:00:00.000Z" },
+    { "_id": "win3", "first_name": "Omar",   "last_name": "Hassan",  "amount": 22000, "image": "https://placehold.co/150x150?text=OH", "image_public_id": "win_oh", "createdAt": "2024-04-01T10:00:00.000Z" }
+  ],
+  "reviews": [
+    { "_id": "rv1", "first_name": "Laura",  "last_name": "Kim",    "review": "Amazing platform, doubled my investment in 3 months!", "image": "https://placehold.co/80x80?text=LK", "image_public_id": "rv_lk", "createdAt": "2024-02-20T10:00:00.000Z" },
+    { "_id": "rv2", "first_name": "Marcus", "last_name": "Reed",   "review": "Reliable and transparent. Highly recommended to any serious trader.", "image": "https://placehold.co/80x80?text=MR", "image_public_id": "rv_mr", "createdAt": "2024-03-10T10:00:00.000Z" }
+  ]
+}

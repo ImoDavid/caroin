@@ -1,0 +1,172 @@
+<%- contentFor('HeaderCss') %>
+
+<!-- DataTables -->
+<link href="/assets/libs/datatables.net-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+
+<!-- Responsive datatable examples -->
+<link href="/assets/libs/datatables.net-responsive-bs4/css/responsive.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+<%- contentFor('body') %>
+
+
+<!-- start page title -->
+<div class="row">
+  <div class="col-12">
+    <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+      <h4 class="mb-sm-0 font-size-18">Transfers List</h4>
+
+      <div class="page-title-right">
+        <ol class="breadcrumb m-0">
+          <li class="breadcrumb-item"><a href="javascript: void(0);">Transactions</a></li>
+          <li class="breadcrumb-item active">Transfers List</li>
+        </ol>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- end page title -->
+<div class="row">
+  <div class="col-12 mx-auto text-center">
+        <span class="text-center text-danger">
+            <% if(error){ %>
+                <%= error %>
+            <% } %>
+        </span>
+      <span class="text-center text-success">
+          <% if(msg){ %>
+              <%= msg %>
+          <% } %>
+      </span>
+  </div>
+</div>
+<% if (locals.transfers) { %>
+<div class="row">
+  <div class="col-lg-12">
+    <div class="card">
+      <div class="card-body">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <div class="mb-3">
+              <h5 class="card-title">Transfers List <span class="text-muted fw-normal ms-2">(<%= transfers.length %>)</span>
+              </h5>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="d-flex flex-wrap align-items-center justify-content-end gap-2 mb-3">
+
+
+              <!--                            <div class="dropdown">-->
+              <!--                                <a class="btn btn-link text-muted py-1 font-size-16 shadow-none dropdown-toggle"-->
+              <!--                                    href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">-->
+              <!--                                    <i class="bx bx-dots-horizontal-rounded"></i>-->
+              <!--                                </a>-->
+
+              <!--                                <ul class="dropdown-menu dropdown-menu-end">-->
+              <!--                                    <li><a class="dropdown-item" href="#">Action</a></li>-->
+              <!--                                    <li><a class="dropdown-item" href="#">Another action</a></li>-->
+              <!--                                    <li><a class="dropdown-item" href="#">Something else here</a></li>-->
+              <!--                                </ul>-->
+              <!--                            </div>-->
+            </div>
+
+          </div>
+        </div>
+        <!-- end row -->
+
+
+        <div class="table-responsive mb-4">
+          <table class="table align-middle datatable dt-responsive table-check nowrap" style="border-collapse: collapse; border-spacing: 0 8px; width: 100%;">
+            <thead>
+              <tr>
+                <th scope="col">S/N</th>
+                <th scope="col">Date created</th>
+                <th scope="col">Email</th>
+                <th scope="col"> Type</th>
+                <th scope="col">Amount</th>
+                <th scope="col">Receiever Email</th>
+                <th scope="col">Status</th>
+                <th style="width: 80px; min-width: 80px;">Action</th>
+
+
+
+              </tr>
+            </thead>
+            <tbody>
+
+              <% const formatPrice = (price) => {
+                            return new Intl.NumberFormat('en-US', {
+                                style: 'currency',
+                                currency: 'USD',
+                                minimumFractionDigits: 0
+                            }).format(price)
+                        } %>
+              <% function formatDate(inputDate) {
+                            return new Date(inputDate).toLocaleDateString('en-GB');
+                        }
+                        
+                         %>
+
+              <% locals.transfers.forEach(function(item, index) { %>
+              <tr>
+                <td><%= index + 1 %></td>
+                <td class="text-uppercase fw-bolder text-success"><%= formatDate(item.created_at) %></td>
+                <td class="text-capitalize"><%= item.sender_email%></td>
+                <td class="text-capitalize">Local Transfer</td>
+                <td class="text-capitalize"><%= formatPrice(item.amount_in_view) %></td>
+                <td class="text-capitalize"><%= item.receiver_email%></td>
+
+                <td class="mx-auto">
+                  <% if (item.status === "failed") { %>
+                  <p class="badge badge-pill badge-danger bg-danger p-2 rounded-3 text-dark text-capitalize text-center m-0">
+                    Declined</p>
+                  <% }else if (item.status === "pending"){ %>
+                  <span class="badge badge-pill badge-warning bg-warning p-2 rounded-3 text-white text-capitalize text-center m-0">pending</span>
+                  <% }else if (item.status === "success"){ %>
+                  <span class="badge badge-pill badge-success bg-success p-2 rounded-3 text-white text-capitalize text-center m-0">Success</span>
+                  <% } %>
+                <td>
+                  <div class="dropdown">
+                    <button class="btn btn-link font-size-16 shadow-none py-0 text-muted dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      <i class="bx bx-dots-horizontal-rounded"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                      <li><a href="/admin/edit-transfer/<%= item.id %>" class="dropdown-item"><i class="mdi mdi-pencil font-size-16 text-success me-1"></i>
+                          Edit</a></li>
+                      <li>
+                        <form action=<%='/admin/delete-transaction/'+ item.id %> method='post'>
+                          <a class="dropdown-item">
+                            <button class="btn btn-default p-0 m-0" type="submit">
+                              <i class="mdi mdi-trash-can font-size-16 text-danger me-1"></i>
+                              Delete
+                            </button>
+                          </a>
+                        </form>
+                      </li>
+                    </ul>
+                  </div>
+                </td>
+              </tr>
+              <% }) %>
+
+            </tbody>
+          </table>
+          <!-- end table -->
+        </div>
+        <!-- end table responsive -->
+      </div>
+    </div>
+  </div>
+</div>
+<% } %>
+<%- contentFor('FooterJs') %>
+<!-- Required datatable js -->
+<script src="/assets/libs/datatables.net/js/jquery.dataTables.min.js"></script>
+<script src="/assets/libs/datatables.net-bs4/js/dataTables.bootstrap4.min.js"></script>
+
+<!-- Responsive examples -->
+<script src="/assets/libs/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+<script src="/assets/libs/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js"></script>
+
+<!-- init js -->
+<script src="/assets/js/pages/datatable-pages.init.js"></script>

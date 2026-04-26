@@ -1,0 +1,149 @@
+<%- contentFor('HeaderCss') %>
+
+<!-- datepicker css -->
+<link rel="stylesheet" href="/assets/libs/flatpickr/flatpickr.min.css">
+
+<%- contentFor('body') %>
+
+<!-- start page title -->
+<div class="row">
+  <div class="col-12">
+    <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+      <h4 class="mb-sm-0 font-size-18">Edit Transfer</h4>
+
+      <div class="page-title-right">
+        <ol class="breadcrumb m-0">
+          <li class="breadcrumb-item"><a href="javascript: void(0);">Transactions</a></li>
+          <li class="breadcrumb-item active">Edit Transfer</li>
+        </ol>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- end page title -->
+
+<div class="row">
+  <div class="col-12 mx-auto text-center">
+        <span class="text-center text-danger">
+            <% if(error){ %>
+                <%= error %>
+            <% } %>
+        </span>
+      <span class="text-center text-success">
+          <% if(msg){ %>
+              <%= msg %>
+          <% } %>
+      </span>
+  </div>
+</div>
+
+<% if (locals.transfer) { %>
+
+<% const formatPrice = (price) => {
+        return new Intl.NumberFormat('en-US', {
+            style: 'currency',
+            currency: 'USD',
+            minimumFractionDigits: 0
+        }).format(price)
+    } %>
+<% function formatDate(inputDate) {
+        return new Date(inputDate).toLocaleDateString('en-GB');
+    }
+    
+     %>
+
+<div class="row">
+  <div class="col-lg-12">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title mb-4">Transfer ID: <span class="text-success fw-bolder text-uppercase text-decoration-none"><%= transfer._id %></span>
+        </h4>
+        <h4 class="card-title mb-4">Date Created: <span class="text-success fw-bolder text-uppercase text-decoration-none"><%= formatDate(transfer.created_at) %></span>
+        </h4>
+
+        <form class="outer-repeater" method="post" action="/admin/edit-transfer/<%= transfer._id  %>">
+          <div data-repeater-list="outer-group" class="outer">
+            <div data-repeater-item class="outer">
+
+              <div class="form-group row mb-4">
+                <label for="Email" class="col-form-label col-lg-2">Email</label>
+                <div class="col-lg-10">
+                  <input id="email" name="email" type="text" class="form-control" placeholder="Enter Email..." value="<%= transfer.sender_email %>" readonly>
+                </div>
+              </div>
+
+              <div class="form-group row mb-4">
+                <label for="amount" class="col-form-label col-lg-2"> Balance</label>
+                <div class="col-lg-10">
+                  <input id="balance" name="balance" type="text" class="form-control" placeholder="Enter Amount ..." value="<%= formatPrice(wallet.balance) %>" readonly>
+                </div>
+              </div>
+
+              <div class="form-group row mb-4">
+                <label for="amount" class="col-form-label col-lg-2"> Amount</label>
+                <div class="col-lg-10">
+                  <input id="amount" name="amount" type="text" class="form-control" placeholder="Enter Amount ..." value="<%= formatPrice(transfer.amount_in_view) %>">
+                </div>
+              </div>
+
+              <div class="form-group row mb-4">
+                <label for="type" class="col-form-label col-lg-2">Transaction Type</label>
+                <div class="col-lg-10">
+                  <input id="type" name="type" type="text" class="form-control" placeholder="Enter Transaction Type..." value="Local Transfer" readonly>
+                </div>
+              </div>
+              <div class="form-group row mb-4">
+                <label for="type" class="col-form-label col-lg-2">Receiver Email</label>
+                <div class="col-lg-10">
+                  <input id="receiver_Email" name="receiver_Email" type="text" class="form-control" placeholder="Enter Receiver Email..." value="<%= transfer.receiver_email %>" readonly>
+                </div>
+              </div>
+              <div class="form-group row mb-4">
+                <label class="col-form-label col-lg-2" for="verification"> Verification Status</label>
+                <div class="col-lg-10">
+                  <select id="verification" name="verification" class="form-select form-control">
+                    <option>Select verification ...</option>
+                    <option value="<%= transfer.status %>" selected hidden><%= transfer.status %></option>
+                    <option value="failed">Failed</option>
+                    <option value="pending">Pending</option>
+                    <option value="success">success</option>
+                  </select>
+                </div>
+              </div>
+
+              <% if (transfer.status === "pending") { %>
+                <div class="row justify-content-end mb-4">
+                  <div class="col-lg-10 text-end">
+                    <button type="submit" class="btn btn-outline-success">Save Changes</button>
+                  </div>
+                </div>
+              <% } %>
+             
+        </form>
+
+
+
+      </div>
+    </div>
+
+
+
+  </div>
+
+
+</div>
+</div>
+<% } %>
+<!-- end row -->
+<%- contentFor('FooterJs') %>
+<!-- datepicker js -->
+<script src="/assets/libs/flatpickr/flatpickr.min.js"></script>
+
+<!--tinymce js-->
+<script src="/assets/libs/tinymce/tinymce.min.js"></script>
+
+<!-- form repeater js -->
+<script src="/assets/libs/jquery.repeater/jquery.repeater.min.js"></script>
+
+<script src="/assets/js/pages/task-create.init.js"></script>

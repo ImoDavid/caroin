@@ -1,0 +1,291 @@
+<!-- <body data-layout="horizontal"> -->
+<%- contentFor('HeaderCss') %>
+<link href="assets/libs/admin-resources/jquery.vectormap/jquery-jvectormap-1.2.2.css" rel="stylesheet" type="text/css" />
+<%- contentFor('body') %>
+
+<!-- start page title -->
+<div class="row">
+  <div class="col-12">
+    <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+      <h4 class="mb-sm-0 font-size-18"><%- page_title %> </h4>
+
+      <div class="page-title-right">
+        <ol class="breadcrumb m-0">
+          <li class="breadcrumb-item"><a href="javascript: void(0);"><%- folder %></a>
+          </li>
+          <li class="breadcrumb-item active"><%- page_title %></li>
+        </ol>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- end page title -->
+<div class="row">
+  <div class="col-xl-3 col-md-6">
+    <!-- card -->
+    <div class="card card-h-100">
+      <!-- card body -->
+      <div class="card-body">
+        <div class="d-flex align-items-center">
+          <div class="flex-grow-1">
+            <span class="text-muted mb-3 lh-1 d-block text-truncate">Total users</span>
+            <h4 class="mb-3">
+              <span class="counter-value" data-target="<%- locals.total_users%>">0</span>
+            </h4>
+            <div class="text-nowrap">
+              <!--                            <span class="badge bg-soft-success text-success">+$20.9k</span>-->
+              <span class="ms-1 text-muted font-size-13">As At <%- new Date().toLocaleDateString() %></span>
+            </div>
+          </div>
+
+          <div class="flex-shrink-0 text-end dash-widget">
+            <div id="mini-chart1" data-colors='["#1c84ee", "#33c38e"]' class="apex-charts"></div>
+          </div>
+        </div>
+      </div><!-- end card body -->
+    </div><!-- end card -->
+  </div><!-- end col -->
+
+  <div class="col-xl-3 col-md-6">
+    <!-- card -->
+    <div class="card card-h-100">
+      <!-- card body -->
+      <div class="card-body">
+        <div class="d-flex align-items-center">
+          <div class="flex-grow-1">
+            <span class="text-muted mb-3 lh-1 d-block text-truncate">Active Users</span>
+            <h4 class="mb-3">
+              <span class="counter-value" data-target="<%- locals.active_users %>">0</span>
+            </h4>
+            <div class="text-nowrap">
+              <!--                            <span class="badge bg-soft-danger text-danger">-29 Trades</span>-->
+              <span class="ms-1 text-muted font-size-13">As At <%- new Date().toLocaleDateString() %></span>
+            </div>
+          </div>
+          <div class="flex-shrink-0 text-end dash-widget">
+            <div id="mini-chart2" data-colors='["#1c84ee", "#33c38e"]' class="apex-charts"></div>
+          </div>
+        </div>
+      </div><!-- end card body -->
+    </div><!-- end card -->
+  </div><!-- end col-->
+
+  <div class="col-xl-3 col-md-6">
+    <!-- card -->
+    <div class="card card-h-100">
+      <!-- card body -->
+      <div class="card-body">
+        <div class="d-flex align-items-center">
+          <div class="flex-grow-1">
+            <span class="text-muted mb-3 lh-1 d-block text-truncate">Pending Verification</span>
+            <h4 class="mb-3">
+              <span class="counter-value" data-target="<%- locals.pending_verification%>">0</span>
+            </h4>
+            <div class="text-nowrap">
+              <!--                            <span class="badge bg-soft-success text-success">+ $2.8k</span>-->
+              <span class="ms-1 text-muted font-size-13">As At <%- new Date().toLocaleDateString() %></span>
+            </div>
+          </div>
+          <div class="flex-shrink-0 text-end dash-widget">
+            <div id="mini-chart3" data-colors='["#1c84ee", "#33c38e"]' class="apex-charts"></div>
+          </div>
+        </div>
+      </div><!-- end card body -->
+    </div><!-- end card -->
+  </div><!-- end col -->
+
+  <div class="col-xl-3 col-md-6">
+    <!-- card -->
+    <div class="card card-h-100">
+      <!-- card body -->
+      <div class="card-body">
+        <div class="d-flex align-items-center">
+          <div class="flex-grow-1">
+            <span class="text-muted mb-3 lh-1 d-block text-truncate">Pending Transactions</span>
+            <h4 class="mb-3">
+              <span class="counter-value" data-target="<%- locals.pending_transactions%>">0</span>
+            </h4>
+            <div class="text-nowrap">
+              <!--                            <span class="badge bg-soft-success text-success">+5.32%</span>-->
+              <span class="ms-1 text-muted font-size-13">As At <%- new Date().toLocaleDateString() %></span>
+            </div>
+          </div>
+          <div class="flex-shrink-0 text-end dash-widget">
+            <div id="mini-chart4" data-colors='["#1c84ee", "#33c38e"]' class="apex-charts"></div>
+          </div>
+        </div>
+      </div><!-- end card body -->
+    </div><!-- end card -->
+  </div><!-- end col -->
+</div><!-- end row-->
+
+<div class="row">
+  <div class="col-xl-12">
+    <!-- card -->
+    <div class="card">
+      <!-- card body -->
+      <div class="card-body">
+        <div class="d-flex flex-wrap align-items-center mb-4">
+          <h5 class="card-title me-2">Activity Overview</h5>
+        </div>
+
+        <div class="row align-items-center">
+          <div class="col-xl-12">
+            <div>
+              <div id="market-overview" data-colors='["#1c84ee", "#33c38e"]' class="apex-charts"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- end card -->
+    </div>
+    <!-- end col -->
+  </div>
+  <!-- end row-->
+</div>
+<!-- end row-->
+
+<div class="row">
+  <div class="col-xl-12">
+    <div class="card">
+      <div class="card-header align-items-center d-flex">
+        <h4 class="card-title mb-0 flex-grow-1">Recent Transactions</h4>
+        <div class="flex-shrink-0">
+          <div class="dropdown">
+            <a href="/admin//transaction-list">
+              <span class="text-muted">See all<i class="mdi mdi-chevron-right ms-1"></i></span>
+            </a>
+          </div>
+        </div>
+      </div><!-- end card header -->
+
+      <% function padTo2Digits(num) {
+                return num.toString().padStart(2, '0');
+            }
+            %>
+
+      <% function formatDate(date) {
+                return (
+                        [
+                            date.getFullYear(),
+                            padTo2Digits(date.getMonth() + 1),
+                            padTo2Digits(date.getDate())
+                        ].join('-') +
+                        ' ' +
+                        [
+                            padTo2Digits(date.getHours()),
+                            padTo2Digits(date.getMinutes()),
+                            padTo2Digits(date.getSeconds())
+                        ].join(':')
+                );
+            }
+            %>
+
+      <% if (locals.recent_Transactions) { %>
+      <div class="row">
+        <div class="col-lg-12">
+
+
+
+          <!-- end row -->
+
+
+          <div class="table-responsive mb-4">
+            <table class="table align-middle datatable dt-responsive table-check nowrap" style="border-collapse: collapse; border-spacing: 0 8px; width: 100%;">
+              <thead>
+                <tr>
+                  <th scope="col">S/N</th>
+                  <th scope="col">Date created</th>
+                  <th scope="col"> Type</th>
+                  <th scope="col">Amount</th>
+                  <th scope="col">Status</th>
+                  <th style="width: 80px; min-width: 80px;">Action</th>
+
+
+
+                </tr>
+              </thead>
+              <tbody>
+
+                <% const formatPrice = (price) => {
+                                            return new Intl.NumberFormat('en-US', {
+                                                style: 'currency',
+                                                currency: 'USD',
+                                                minimumFractionDigits: 0
+                                            }).format(price)
+                                        } %>
+
+                <% function formatDate(inputDate) {
+                                            return new Date(inputDate).toLocaleDateString('en-GB');
+                                        }
+                                        
+                                         %>
+
+                <% locals.recent_Transactions.forEach(function(item, index) { %>
+                <tr>
+                  <td><%= index + 1 %></td>
+                  <td class="text-uppercase fw-bolder text-success"><%= formatDate(item.createdAt) %></td>
+                  <td class="text-capitalize"><%= item.trx_type%></td>
+                  <td class="text-capitalize"><%= formatPrice(item.amount) %></td>
+
+
+                  <td class="mx-auto">
+                    <% if (item.status === "success") { %>
+                    <span class="badge badge-pill badge-success bg-success p-2 rounded-3 text-white text-capitalize text-center m-0">Success</span>
+                    <% }else if (item.status === "pending"){ %>
+                    <span class="badge badge-pill badge-warning bg-warning p-2 rounded-3 text-white text-capitalize text-center m-0">pending</span>
+                    <% }else { %>
+                    <p class="badge badge-pill badge-danger bg-danger p-2 rounded-3 text-dark text-capitalize text-center m-0">
+                      Declined</p>
+                    <% } %>
+                  <td>
+                    <div class="dropdown">
+                      <button class="btn btn-link font-size-16 shadow-none py-0 text-muted dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bx bx-dots-horizontal-rounded"></i>
+                      </button>
+                      <ul class="dropdown-menu dropdown-menu-end">
+                        <% if (item.trx_type === "transfer") { %>
+                        <li><a href="/admin/edit-transfer/<%= item.trx_id %>" class="dropdown-item"><i class="mdi mdi-pencil font-size-16 text-success me-1"></i>
+                            Edit</a></li>
+                        <li>
+                          <% }else { %>
+                        <li><a href="/admin/edit-transaction/<%= item._id %>" class="dropdown-item"><i class="mdi mdi-pencil font-size-16 text-success me-1"></i>
+                            Edit</a></li>
+                        <li>
+                          <% } %>
+
+                      </ul>
+                    </div>
+                  </td>
+                </tr>
+                <% }) %>
+
+              </tbody>
+            </table>
+            <!-- end table -->
+          </div>
+          <!-- end table responsive -->
+
+
+        </div>
+      </div>
+      <% } %>
+      <!-- end card body -->
+    </div>
+    <!-- end card -->
+  </div>
+  <!-- end col -->
+  <!-- end col -->
+</div><!-- end row -->
+
+
+<%- contentFor('FooterJs') %>
+<!-- apexcharts -->
+<script src="/assets/libs/apexcharts/apexcharts.min.js"></script>
+
+<!-- Plugins js-->
+<script src="/assets/libs/admin-resources/jquery.vectormap/jquery-jvectormap-1.2.2.min.js"></script>
+<script src="/assets/libs/admin-resources/jquery.vectormap/maps/jquery-jvectormap-world-mill-en.js"></script>
+<!-- dashboard init -->
+<script src="/assets/js/pages/dashboard.init.js"></script>

@@ -1,0 +1,161 @@
+<%- contentFor('HeaderCss') %>
+
+<!-- datepicker css -->
+<link rel="stylesheet" href="/assets/libs/flatpickr/flatpickr.min.css">
+
+<%- contentFor('body') %>
+
+<!-- start page title -->
+<div class="row">
+  <div class="col-12">
+    <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+      <h4 class="mb-sm-0 font-size-18">Edit Transaction</h4>
+
+      <div class="page-title-right">
+        <ol class="breadcrumb m-0">
+          <li class="breadcrumb-item"><a href="javascript: void(0);">Transactions</a></li>
+          <li class="breadcrumb-item active">Edit Transaction</li>
+        </ol>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- end page title -->
+<div class="row">
+  <div class="col-12 mx-auto text-center">
+    <span class="text-center text-danger">
+      <% if(error){ %>
+      <%= error %>
+      <% } %>
+    </span>
+    <span class="text-center text-success">
+      <% if(msg){ %>
+      <%= msg %>
+      <% } %>
+    </span>
+  </div>
+</div>
+
+
+<% if (locals.transaction) { %>
+
+<% const formatPrice = (price) => {
+        return new Intl.NumberFormat('en-US', {
+            style: 'currency',
+            currency: 'USD',
+            minimumFractionDigits: 0
+        }).format(price)
+    } %>
+<% function formatDate(inputDate) {
+        return new Date(inputDate).toLocaleDateString('en-GB');
+    }
+    
+     %>
+
+
+<div class="row">
+  <div class="col-lg-12">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title mb-4">transaction ID: <span class="text-success fw-bolder text-uppercase text-decoration-none"><%= transaction._id %></span>
+        </h4>
+        <h4 class="card-title mb-4">Date Created: <span class="text-success fw-bolder text-uppercase text-decoration-none"><%= formatDate(transaction.created_at) %></span>
+        </h4>
+
+        <form class="outer-repeater" method="post" action="/admin/edit-transaction/<%= transaction._id  %>">
+          <div data-repeater-list="outer-group" class="outer">
+            <div data-repeater-item class="outer">
+
+              <div class="form-group row mb-4">
+                <label for="Email" class="col-form-label col-lg-2">Email</label>
+                <div class="col-lg-10">
+                  <input id="email" name="email" type="text" class="form-control" placeholder="Enter Email..." value="<%= user.email %>" readonly>
+                </div>
+              </div>
+              <div class="form-group row mb-4">
+                <label for="balance" class="col-form-label col-lg-2"> User Balance</label>
+                <div class="col-lg-10">
+                  <input id="balance" name="balance" type="text" class="form-control" placeholder="Enter balance ..." value="<%= formatPrice(wallet.balance) %>" readonly>
+                </div>
+              </div>
+              <div class="form-group row mb-4">
+                <label for="amount" class="col-form-label col-lg-2"> Amount</label>
+                <div class="col-lg-10">
+                  <input id="amount" name="amount" type="text" class="form-control" placeholder="Enter Amount ..." value="<%= formatPrice(transaction.amount) %>">
+                </div>
+              </div>
+
+              <div class="form-group row mb-4">
+                <label for="type" class="col-form-label col-lg-2">Transaction Type</label>
+                <div class="col-lg-10">
+                  <input id="type" name="type" type="text" class="form-control" placeholder="Enter Transaction Type..." value="<%= transaction.trx_type %>" readonly>
+                </div>
+              </div>
+
+              <div class="form-group row mb-4">
+                <label class="col-form-label col-lg-2" for="status"> Transaction Status</label>
+                <div class="col-lg-10">
+                  <select id="verification" name="verification" class="form-select form-control">
+                    <option>Select Transaction Status ...</option>
+                    <option value="<%= transaction.status %>" selected hidden><%= transaction.status %></option>
+                    <option value="failed">Failed</option>
+                    <option value="pending">Pending</option>
+                    <option value="success">Successful</option>
+                  </select>
+                </div>
+              </div>
+
+
+              <div class="row justify-content-end mb-4">
+                <% if (transaction.status === "pending") { %>
+                <div class="col-lg-10 text-end">
+                  <button type="submit" class="btn btn-outline-success">Save Changes</button>
+                </div>
+
+                <% } %>
+
+
+                <% if (transaction.image) { %>
+                <div class="col-lg-10 text-end mt-4">
+                  <% const encodedImageUrl = encodeURIComponent(transaction.image) %>
+                  <button type="button" class="btn btn-outline-success" onclick="window.location.href='/admin/view-img/<%= encodedImageUrl %>'">
+                    View Receipt
+                  </button>
+                </div>
+                <% } %>
+
+              </div>
+
+
+        </form>
+
+
+      </div>
+    </div>
+
+
+
+  </div>
+
+
+</div>
+</div>
+<% } %>
+<!-- end row -->
+<%- contentFor('FooterJs') %>
+<!-- datepicker js -->
+<script src="/assets/libs/flatpickr/flatpickr.min.js"></script>
+
+<!--tinymce js-->
+<script src="/assets/libs/tinymce/tinymce.min.js"></script>
+
+<!-- form repeater js -->
+<script src="/assets/libs/jquery.repeater/jquery.repeater.min.js"></script>
+
+<script src="/assets/js/pages/task-create.init.js"></script>
+<script>
+  function openImageURL(imageURL) {
+    window.open(imageURL, '_blank');
+  }
+</script>

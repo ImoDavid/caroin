@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+    <title><%- title %> | PROFITPROCLOUDTRADING</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="PPCT Admin" name="description" />
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="/assets/images/newlogo.jpg">
+
+    <%- HeaderCss %>
+    <%- include ('./head-css') %>
+</head>
+
+<body data-topbar="dark">
+    <div id="layout-wrapper">
+        <%- include ('./topbar') %>
+        <%- include ('./left-sidebar') %>
+        <div class="main-content">
+            <div class="page-content">
+                <div class="container-fluid">
+                    <%- body %>
+                </div>
+            </div>
+            <%- include ('./footer') %>
+        </div>
+    </div>
+    <%- include ('./right-sidebar')  %>
+    <%- include ('./vendor-script')  %>
+    <%- FooterJs %>
+    <script src="/assets/js/app.js"></script>
+    
+</body>
+
+</html>

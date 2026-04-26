@@ -1,0 +1,101 @@
+<%- contentFor('HeaderCss') %>
+
+<!-- datepicker css -->
+<link rel="stylesheet" href="/assets/libs/flatpickr/flatpickr.min.css">
+
+<%- contentFor('body') %>
+
+<!-- start page title -->
+<div class="row">
+  <div class="col-12">
+    <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+      <h4 class="mb-sm-0 font-size-18">Create Winner</h4>
+
+      <div class="page-title-right">
+        <ol class="breadcrumb m-0">
+          <li class="breadcrumb-item"><a href="javascript: void(0);">Winner</a></li>
+          <li class="breadcrumb-item active">Create Winner</li>
+        </ol>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- end page title -->
+
+<div class="row">
+  <div class="col-lg-6 mx-auto">
+    <div class="row">
+      <div class="col-12 mx-auto text-center mb-4">
+        <span class="text-center text-danger"> <% if(error){ %>
+          <%= error %>
+          <% } %>
+        </span>
+        <span class="text-center text-success"> <% if(msg){ %>
+          <%= msg %>
+          <% } %>
+        </span>
+      </div>
+
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title mb-4">Create A New Winner</h4>
+        <form class="outer-repeater" method="post" action="/admin/create-winner" enctype="multipart/form-data">
+          <div class="outer">
+            <div data-repeater-item class="outer">
+              <div class="form-group row mb-4">
+                <label for="first_name" class="col-form-label col-lg-2">First Name</label>
+                <div class="col-lg-10">
+                  <input id="first_name" name="first_name" type="text" class="form-control" placeholder="Enter Winner First Name...">
+                </div>
+              </div>
+              <div class="form-group row mb-4">
+                <label for="last_name" class="col-form-label col-lg-2">Last Name</label>
+                <div class="col-lg-10">
+                  <input id="first_name" name="last_name" type="text" class="form-control" placeholder="Enter Winner Last Name...">
+                </div>
+              </div>
+
+              <div class="form-group row mb-4">
+                <label for="last_name" class="col-form-label col-lg-2">Winner Image</label>
+                <div class="col-lg-10">
+                  <input class="form-control" type="file" accept="image/*" name="image">
+                </div>
+              </div>
+
+
+              <div class="form-group row mb-4">
+                <label for="last_name" class="col-form-label col-lg-2">Amount</label>
+                <div class="col-lg-10">
+                  <input id="amount" name="amount" type="number" class="form-control" placeholder="0.00">
+                </div>
+              </div>
+
+
+            </div>
+          </div>
+          <div class="row justify-content-end">
+            <div class="col-lg-10 text-end">
+              <button type="submit" class="btn btn-success">Create Winner</button>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- end row -->
+<%- contentFor('FooterJs') %>
+<!-- datepicker js -->
+<script src="/assets/libs/flatpickr/flatpickr.min.js"></script>
+
+<!--tinymce js-->
+<script src="/assets/libs/tinymce/tinymce.min.js"></script>
+
+<!-- form repeater js -->
+<script src="/assets/libs/jquery.repeater/jquery.repeater.min.js"></script>
+
+<script src="/assets/js/pages/task-create.init.js"></script>

@@ -1,0 +1,85 @@
+<div class="vertical-menu">
+
+  <div data-simplebar class="h-100">
+
+    <!--- Sidemenu -->
+    <div id="sidebar-menu">
+      <!-- Left Menu Start -->
+      <ul class="metismenu list-unstyled" id="side-menu">
+        <li class="menu-title" data-key="t-menu">ADMIN DASHBOARD</li>
+        <li>
+          <a href="/admin/dashboard">
+            <i data-feather="home"></i>
+            <span data-key="t-dashboard">Dashboard</span>
+          </a>
+        </li>
+
+        <li class="menu-title" data-key="t-apps">Apps</li>
+        <li>
+          <a href="javascript: void(0);" class="has-arrow">
+            <i data-feather="user-check"></i>
+            <span data-key="t-shipping">users</span>
+          </a>
+          <ul class="sub-menu" aria-expanded="false">
+            <li><a href="/admin/users-grid" key="t-products">List Users</a></li>
+            <li><a href="/admin/create-user" key="t-products">Create New User</a></li>
+
+          </ul>
+        </li>
+
+        <li>
+          <a href="javascript: void(0);" class="has-arrow">
+            <i data-feather="dollar-sign"></i>
+            <span data-key="t-beneficiary">Transactions</span>
+          </a>
+          <ul class="sub-menu" aria-expanded="false">
+            <li><a href="/admin/transaction-list" key="t-products">Transactions List</a></li>
+            <li><a href="/admin/Plans-list" data-key="t-product-detail">Plans List</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="javascript: void(0);" class="has-arrow">
+            <i data-feather="link"></i>
+            <span data-key="t-beneficiary">KYC</span>
+          </a>
+          <ul class="sub-menu" aria-expanded="false">
+            <li><a href="/admin/kyc-grid" key="t-products">Pending KYC</a></li>
+            <!-- <li><a href="/admin/verified-users" data-key="t-product-detail">Verified Users</a></li> -->
+
+          </ul>
+        </li>
+        <li>
+          <a href="javascript: void(0);" class="has-arrow">
+            <i data-feather="smile"></i>
+            <span data-key="t-ecommerce">Winners</span>
+          </a>
+          <ul class="sub-menu" aria-expanded="false">
+            <li><a href="/admin/create-winners" key="t-products">Create</a></li>
+            <li><a href="/admin/manage-winners" data-key="t-product-detail">Manage</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="javascript: void(0);" class="has-arrow">
+            <i data-feather="award"></i>
+            <span data-key="t-ecommerce">Reviews</span>
+          </a>
+          <ul class="sub-menu" aria-expanded="false">
+            <li><a href="/admin/create-review" key="t-products">Create</a></li>
+            <li><a href="/admin/manage-reviews" data-key="t-product-detail">Manage</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <form method="post" action='/admin/logout'>
+            <a>
+              <i data-feather="log-out"></i>
+              <span data-key="t-ecommerce"><button type="submit" class="btn btn-default m-0 p-0">Log Out</button></span>
+            </a>
+          </form>
+        </li>
+      </ul>
+    </div>
+    <!-- Sidebar -->
+  </div>
+</div>
